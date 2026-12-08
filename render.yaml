@@ -3,12 +3,10 @@ services:
     name: ogforge
     runtime: node
     plan: free
-    buildCommand: npm ci && npm run build
+    buildCommand: npm ci --include=dev && npm run build
     startCommand: npx next start -H 0.0.0.0 -p $PORT
     healthCheckPath: /api/health
     envVars:
-      - key: NODE_ENV
-        value: production
       - key: OGFORGE_DATA_DIR
         value: /tmp/ogforge-data
       - key: APP_SECRET

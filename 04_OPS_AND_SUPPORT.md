@@ -1,7 +1,7 @@
 # 04 — Operations, Deployment & Customer Support
 
 - **Owner:** `[DEPLOYER]`
-- **Status:** Ready to Push to GitHub → 1-Click Render Blueprint Deploy (Stripe Pending)
+- **Status:** Pushed to GitHub (`omerfogel123-eng/ogforge`) — Ready for 1-Click Render Blueprint Deploy (Stripe Pending)
 - **Last Updated:** 2026-12-09
 - **Venture:** **OGForge**
 
@@ -61,6 +61,7 @@ Configure these in the hosting provider's secrets manager before deploying:
 | Timestamp | Severity | Source | Summary / Stack Trace | Resolution / Escalation |
 |---|---|---|---|---|
 | 2026-12-08 | INFO | `[DEPLOYER]` | Initial deployment readiness check completed. | Awaiting HITL Checkpoint #2 credentials. |
+| 2026-12-09 | ERROR (Resolved) | `[DEPLOYER]` | Render build failed: `Error: Cannot find module 'typescript'` when loading `next.config.ts` (`NODE_ENV=production` caused `npm ci` to skip `devDependencies`). | Self-healed in `render.yaml`: removed global `NODE_ENV=production` and updated `buildCommand` to `npm ci --include=dev && npm run build`. |
 
 ---
 
