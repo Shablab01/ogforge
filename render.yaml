@@ -3,7 +3,7 @@ services:
     name: ogforge
     runtime: node
     plan: free
-    buildCommand: npm ci --include=dev && npm run build
+    buildCommand: npm ci && npm run build
     startCommand: npx next start -H 0.0.0.0 -p $PORT
     healthCheckPath: /api/health
     envVars:
@@ -13,13 +13,15 @@ services:
         generateValue: true
       - key: NEXT_PUBLIC_APP_URL
         value: https://ogforge.onrender.com
-      - key: STRIPE_SECRET_KEY
+      - key: PADDLE_ENV
+        value: sandbox
+      - key: PADDLE_API_KEY
         sync: false
-      - key: STRIPE_WEBHOOK_SECRET
+      - key: PADDLE_WEBHOOK_SECRET
         sync: false
-      - key: STRIPE_PRICE_PRO_MONTHLY
+      - key: PADDLE_PRICE_PRO_MONTHLY
         sync: false
-      - key: STRIPE_PRICE_PRO_ANNUAL
+      - key: PADDLE_PRICE_PRO_ANNUAL
         sync: false
-      - key: STRIPE_PRICE_FOUNDER_PASS
+      - key: PADDLE_PRICE_FOUNDER_PASS
         sync: false

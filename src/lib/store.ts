@@ -11,7 +11,7 @@ export interface User {
   plan: PlanId;
   signingSecret: string;
   apiKey: string;
-  stripeCustomerId?: string;
+  billingCustomerId?: string;
   createdAt: string;
 }
 
@@ -139,7 +139,7 @@ export function findUserByApiKey(apiKey: string): User | undefined {
 export function updateUserPlan(
   userId: string,
   plan: PlanId,
-  stripeCustomerId?: string
+  billingCustomerId?: string
 ): User | undefined {
   const data = readStore();
   const idx = data.users.findIndex((u) => u.id === userId);
@@ -148,7 +148,7 @@ export function updateUserPlan(
   data.users[idx] = {
     ...data.users[idx],
     plan,
-    ...(stripeCustomerId ? { stripeCustomerId } : {}),
+    ...(billingCustomerId ? { billingCustomerId } : {}),
   };
   writeStore(data);
   return data.users[idx];

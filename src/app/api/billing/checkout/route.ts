@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import {
-  createStripeCheckoutSession,
-  getStripePriceId,
+  createPaddleCheckoutTransaction,
+  getPaddlePriceId,
   isPaidPlanId,
 } from '@/lib/billing';
 import { updateUserPlan } from '@/lib/store';
@@ -20,20 +20,15 @@ export async function POST(request: NextRequest) {
     }
     const planId = body.planId;
 
-    const hasStripe =
-      Boolean(process.env.STRIPE_SECRET_KEY?.trim()) && Boolean(getStripePriceId(planId));
+    const hasPaddle =
+      Boolean(process.env.PADDLE_API_KEY?.trim()) && Boolean(getPaddlePriceId(planId));
 
-    if (hasStripe) {
-      const origin =
-        process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') ||
-        new URL(request.url).origin;
-      const session = await createStripeCheckoutSession({
+    if (hasPaddle) {
+      const session = await createPaddleCheckoutTransaction({
         userId: user.id,
-        email: user.email,
         planId,
-        origin,
       });
-      return NextResponse.json({ url: session.url });
+      return NextResponse.json({ url: session.url, transactionId: session.transactionId });
     }
 
     if (process.env.BILLING_MODE === 'demo' && process.env.NODE_ENV !== 'production') {
@@ -48,7 +43,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         error:
-          'Live payments are not configured yet. Configure Stripe credentials to enable checkout.',
+          'Live payments are not configured yet. Configure Paddle credentials to enable checkout.',
       },
       { status: 503 }
     );

@@ -1,29 +1,29 @@
 import { NextRequest, NextResponse } from 'next/server';
 import {
-  handleStripeEvent,
-  verifyStripeWebhookSignature,
-  type StripeEventPayload,
+  handlePaddleEvent,
+  verifyPaddleWebhookSignature,
+  type PaddleWebhookEvent,
 } from '@/lib/billing';
 
 export async function POST(request: NextRequest) {
-  const secret = process.env.STRIPE_WEBHOOK_SECRET?.trim();
+  const secret = process.env.PADDLE_WEBHOOK_SECRET?.trim();
   if (!secret) {
     return NextResponse.json(
-      { error: 'Stripe webhook secret not configured' },
+      { error: 'Paddle webhook secret not configured' },
       { status: 503 }
     );
   }
 
-  const sigHeader = request.headers.get('stripe-signature') || '';
+  const sigHeader = request.headers.get('paddle-signature') || '';
   const rawBody = await request.text();
 
-  if (!verifyStripeWebhookSignature(rawBody, sigHeader, secret)) {
+  if (!verifyPaddleWebhookSignature(rawBody, sigHeader, secret)) {
     return NextResponse.json({ error: 'Invalid webhook signature' }, { status: 400 });
   }
 
   try {
-    const event = JSON.parse(rawBody) as StripeEventPayload;
-    const result = handleStripeEvent(event);
+    const event = JSON.parse(rawBody) as PaddleWebhookEvent;
+    const result = handlePaddleEvent(event);
     return NextResponse.json({ received: true, ...result });
   } catch (err) {
     console.error('Webhook parse error:', err);

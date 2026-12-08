@@ -112,6 +112,13 @@
     2. Zero horizontal overflow (`scrollWidth <= innerWidth`) on `390x844` mobile viewports, accessible mobile menu drawer, touch-friendly targets (`>=42px`), and `text-base sm:text-sm` form inputs.
     3. `npm test` (15/15), `npm run typecheck`, `npm run build`, and desktop + mobile browser verification pass cleanly.
 
+- [x] **T9 — Paddle Billing Migration (Israel MoR) & Bulletproof Render Build**
+  - *Deliverables:* Updated `package.json` (build dependencies in `dependencies`), `next.config.mjs` (replacing `next.config.ts`), `render.yaml`, `.env.example`, `src/lib/store.ts`, `src/lib/billing.ts`, `/api/billing/checkout`, `/api/billing/webhook`, `src/lib/billing.test.ts`, `src/lib/store.test.ts`, `04_OPS_AND_SUPPORT.md`.
+  - *Acceptance Criteria:*
+    1. `npm ci && npm run build` succeeds even when `NODE_ENV=production` on Render (build deps in `dependencies` + `next.config.mjs`).
+    2. Billing uses **Paddle Billing API v1** (`POST /transactions`, `Paddle-Signature: ts=...;h1=...` HMAC-SHA256 verification over `${ts}:${rawBody}`, idempotent `transaction.completed` webhook handler).
+    3. `npm test`, `npm run typecheck`, `npm run build` pass cleanly and are pushed to `origin main`.
+
 ---
 
 ## 3. Manager Milestone Stamp

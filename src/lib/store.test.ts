@@ -46,9 +46,9 @@ describe('file-backed store', () => {
       createUser({ email: 'founder@example.com', passwordHash: 'x:y' })
     ).toThrow('EMAIL_EXISTS');
 
-    const upgraded = updateUserPlan(user.id, 'pro_annual', 'cus_123');
+    const upgraded = updateUserPlan(user.id, 'pro_annual', 'ctm_123');
     expect(upgraded?.plan).toBe('pro_annual');
-    expect(upgraded?.stripeCustomerId).toBe('cus_123');
+    expect(upgraded?.billingCustomerId).toBe('ctm_123');
 
     const rotated = rotateUserSecret(user.id);
     expect(rotated?.signingSecret).not.toBe(user.signingSecret);
